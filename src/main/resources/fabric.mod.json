@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "rwaypoints",
+	"version": "${version}",
+	"name": "rWaypoints",
+	"description": "Fork of AxolotlClient-waypoints adapted to work with Apollo (Lunar Client): server waypoints, team markers and claim borders, Lunar-style waypoints and a OneConfig menu.",
+	"authors": [
+		"ruski"
+	],
+	"contributors": [
+		"moehreag (original AxolotlClient-waypoints)"
+	],
+	"contact": {
+		"sources": "https://github.com/AxolotlClient/AxolotlClient-waypoints/"
+	},
+	"license": "LGPL-3.0-or-later",
+	"icon": "assets/rwaypoints/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"client": [
+			"dev.ruski.claudeworks.rWaypoints.RWaypoints"
+		]
+	},
+	"mixins": [
+		"rwaypoints.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"minecraft": "1.8.9",
+		"pylon": ">=0.3.3",
+		"oneconfigv1": ">=1.12.0"
+	}
+}
