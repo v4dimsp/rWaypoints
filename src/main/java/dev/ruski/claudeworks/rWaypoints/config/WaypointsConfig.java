@@ -1,7 +1,7 @@
 /*
- * Copyright © 2025 moehreag <moehreag@gmail.com> & Contributors
+ * Copyright © 2026 ruski
  *
- * This file is part of AxolotlClient (Waypoints Mod).
+ * This file is part of rWaypoints.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -115,11 +115,13 @@ public class WaypointsConfig extends Config {
 
 	// ---------------------------------------------------------------- server (Apollo)
 
-	@Switch(title = "Apollo (Lunar) support", description = "On: server waypoints, team arrow, claims and beams from Apollo; the server then treats you as Lunar Client and may hide the vanilla nametags. Off: the server sees a normal client, nametags are 100% vanilla. Rejoin the server after changing.", category = "Server")
+	@Switch(title = "Apollo (Lunar) support", description = "On: server waypoints, team arrow, claims and beams from Apollo; the server then treats you as Lunar Client and may rename players (see Real player names). Off: the server sees a normal client, nametags are 100% vanilla. Rejoin the server after changing.", category = "Server")
 	public static boolean apolloWaypoints = true;
 
-	@Switch(title = "Apollo nametags", description = "Only with Apollo support on. Some servers hide everyone's real name from Apollo clients and send it through Apollo; this puts the real name back. For fully vanilla nametags turn Apollo support off instead.", category = "Server")
-	public static boolean apolloNametags = true;
+	@Switch(title = "Apollo nametags", description = "Off: the nametags the server sends through Apollo are ignored completely. On: their first line (name and colors) is used. Rejoin the server after turning it on.", category = "Server")
+	public static boolean apolloNametags = false;
+	@Switch(title = "Real player names", description = "Only with Apollo support on. When the name the server sends is not the one of the player's account, shows the account name (nicked players too). Does not use Apollo nametags. Off: names are left as the server sends them.", category = "Server")
+	public static boolean realNames = true;
 
 	@Switch(title = "Claim borders", description = "Claim and spawn borders sent by the server.", category = "Server")
 	public static boolean serverBorders = true;

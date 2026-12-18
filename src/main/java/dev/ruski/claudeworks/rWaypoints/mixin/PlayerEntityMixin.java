@@ -1,7 +1,7 @@
 /*
- * Copyright © 2025 moehreag <moehreag@gmail.com> & Contributors
+ * Copyright © 2026 ruski
  *
- * This file is part of AxolotlClient (Waypoints Mod).
+ * This file is part of rWaypoints.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -22,7 +22,7 @@
 
 package dev.ruski.claudeworks.rWaypoints.mixin;
 
-import dev.ruski.claudeworks.rWaypoints.apollo.ApolloNametags;
+import dev.ruski.claudeworks.rWaypoints.nametag.PlayerNames;
 import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.text.Text;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,13 +30,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Real player names on servers that hide them from Apollo clients (see {@link ApolloNametags}). */
+/** Real player names on servers that hide them from Apollo clients (see {@link PlayerNames}). */
 @Mixin(PlayerEntity.class)
 public abstract class PlayerEntityMixin {
 
 	@Inject(method = "getDisplayName", at = @At("HEAD"), cancellable = true)
 	private void rwaypoints$realName(CallbackInfoReturnable<Text> cir) {
-		Text name = ApolloNametags.displayName((PlayerEntity) (Object) this);
+		Text name = PlayerNames.displayName((PlayerEntity) (Object) this);
 		if (name != null) cir.setReturnValue(name);
 	}
 }

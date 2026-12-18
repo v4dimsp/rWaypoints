@@ -1,7 +1,8 @@
 /*
  * Copyright © 2025 moehreag <moehreag@gmail.com> & Contributors
+ * Copyright © 2026 ruski
  *
- * This file is part of AxolotlClient (Waypoints Mod).
+ * This file is part of rWaypoints.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -128,7 +129,7 @@ public class WaypointStorage {
 		}
 	}
 
-	/** JSON format of the original mod; colours are written as {@code #AARRGGBB} */
+	/** Colours are written as {@code #AARRGGBB} */
 	private static final class WaypointAdapter extends TypeAdapter<Waypoint> {
 		@Override
 		public void write(JsonWriter out, Waypoint value) throws IOException {

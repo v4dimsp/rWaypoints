@@ -3,15 +3,12 @@
 	"id": "rwaypoints",
 	"version": "${version}",
 	"name": "rWaypoints",
-	"description": "Fork of AxolotlClient-waypoints adapted to work with Apollo (Lunar Client): server waypoints, team markers and claim borders, Lunar-style waypoints and a OneConfig menu.",
+	"description": "Lunar-style waypoints for OneClient with Apollo (Lunar Client) support: server waypoints, team markers, claim borders and a OneConfig menu.",
 	"authors": [
 		"ruski"
 	],
-	"contributors": [
-		"moehreag (original AxolotlClient-waypoints)"
-	],
 	"contact": {
-		"sources": "https://github.com/AxolotlClient/AxolotlClient-waypoints/"
+		"sources": "https://github.com/v4dimsp/rWaypoints"
 	},
 	"license": "LGPL-3.0-or-later",
 	"icon": "assets/rwaypoints/icon.png",

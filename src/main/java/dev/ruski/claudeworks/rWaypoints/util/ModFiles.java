@@ -1,7 +1,8 @@
 /*
  * Copyright © 2025 moehreag <moehreag@gmail.com> & Contributors
+ * Copyright © 2026 ruski
  *
- * This file is part of AxolotlClient (Waypoints Mod).
+ * This file is part of rWaypoints.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -22,24 +23,19 @@
 
 package dev.ruski.claudeworks.rWaypoints.util;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Base64;
 
-import lombok.extern.slf4j.Slf4j;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resource.Identifier;
 
 /** Mod id, resource ids and where the mod keeps its files. */
-@Slf4j
 public final class ModFiles {
 	public static final String MOD_ID = "rwaypoints";
 	/** {@code .minecraft/.rwaypoints}: one folder per server / singleplayer world */
 	public static final Path STORAGE_DIR = FabricLoader.getInstance().getGameDir().resolve("." + MOD_ID);
-	private static final Path LEGACY_STORAGE_DIR = FabricLoader.getInstance().getGameDir().resolve(".axolotlclient_waypoints");
 
 	private ModFiles() {
 	}
@@ -63,22 +59,5 @@ public final class ModFiles {
 
 	public static String base64(String s) {
 		return Base64.getUrlEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8));
-	}
-
-	/** copies the waypoints of the original AxolotlClient-waypoints mod once; the old folder is left untouched */
-	public static void migrateLegacyStorage() {
-		if (!Files.isDirectory(LEGACY_STORAGE_DIR) || Files.exists(STORAGE_DIR)) return;
-		try (var paths = Files.walk(LEGACY_STORAGE_DIR)) {
-			for (Path source : (Iterable<Path>) paths::iterator) {
-				Path target = STORAGE_DIR.resolve(LEGACY_STORAGE_DIR.relativize(source).toString());
-				if (Files.isDirectory(source)) {
-					Files.createDirectories(target);
-				} else {
-					Files.copy(source, target);
-				}
-			}
-		} catch (IOException e) {
-			log.warn("Could not copy waypoints from AxolotlClient-waypoints", e);
-		}
 	}
 }

@@ -1,7 +1,8 @@
 /*
  * Copyright © 2025 moehreag <moehreag@gmail.com> & Contributors
+ * Copyright © 2026 ruski
  *
- * This file is part of AxolotlClient (Waypoints Mod).
+ * This file is part of rWaypoints.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -24,8 +25,8 @@ package dev.ruski.claudeworks.rWaypoints;
 
 import dev.ruski.claudeworks.rWaypoints.apollo.Apollo;
 import dev.ruski.claudeworks.rWaypoints.config.WaypointsConfig;
+import dev.ruski.claudeworks.rWaypoints.nametag.PlayerNames;
 import dev.ruski.claudeworks.rWaypoints.render.WaypointRenderer;
-import dev.ruski.claudeworks.rWaypoints.util.ModFiles;
 import dev.ruski.claudeworks.rWaypoints.waypoint.WaypointManager;
 import dev.ruski.claudeworks.rWaypoints.waypoint.WaypointStorage;
 import net.fabricmc.api.ClientModInitializer;
@@ -42,7 +43,6 @@ public class RWaypoints implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		ModFiles.migrateLegacyStorage();
 		WaypointsConfig.INSTANCE.preload();
 
 		MinecraftClientEvents.TICK_END.register(mc -> {
@@ -51,6 +51,7 @@ public class RWaypoints implements ClientModInitializer {
 		});
 		ClientConnectionEvents.DISCONNECT.register(client -> {
 			Apollo.reset();
+			PlayerNames.clear();
 			RENDERER.reset();
 		});
 	}
